@@ -5,10 +5,11 @@ class BankAccount:
 
     def __init__(self, interest_rate: float) -> None:
 
-        self.amount = 0
-        self.__interest_rate = decimal.Decimal(interest_rate / 100)
+        # self.amount = 0
+        self.interest_rate = decimal.Decimal(interest_rate / 100)
 
     def deposit(self, amount: float) -> None:
+        self.amount = 0
         return self.amount + amount
 
     def withdraw(self, amount: float) -> None:
@@ -18,13 +19,27 @@ class BankAccount:
         return self.amount * (1 + self.__interest_rate)
 
     def balance(self):
-        return self.amount
+        return self
+    
+
+
+class Balance:
+
+    def __init__(self):
+        self.amount = 0
+
+
+    def deposit(self, monies):
+        return self.amount + monies
+    
+
+
 
 
 account = BankAccount(interest_rate=12)
-print(account.balance())
-print(account.deposit(300))
-print(account.balance())
+print(account.balance)
+# print(account.deposit(300))
+# print(account.balance())
 
 
 """
