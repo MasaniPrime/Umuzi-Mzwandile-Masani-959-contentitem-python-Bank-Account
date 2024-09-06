@@ -3,34 +3,41 @@ import decimal
 
 class BankAccount:
 
-    def __init__(self, interest_rate: float) -> None:
+    def set_interest_and_amount(self, interest_rate: float) -> None:
 
-        # self.amount = 0
+        self.amount = 0
         self.interest_rate = decimal.Decimal(interest_rate / 100)
 
-    def deposit(self, amount: float) -> None:
-        self.amount = 0
-        return self.amount + amount
+    # def account_amount(self, amount):
+    #     self.amount = 
+    #     return self.amount
 
-    def withdraw(self, amount: float) -> None:
-        return self.amount - amount
+    def new_amount(self, amount):
+        self.amount = 0
+        return self.amount  # return the updated balance after depositing or withdrawing
+
+    def deposit(self, deposit_amount: float) -> None:
+        return self.amount + deposit_amount
+
+    def withdraw(self, withdrawal_amount: float) -> None:
+        return self.amount - withdrawal_amount
 
     def compound_interest(self) -> None:
-        return self.amount * (1 + self.__interest_rate)
+        return self.amount * (1 + self.interest_rate)
 
     def balance(self):
-        return self
+        self.amount
     
 
 
-class Balance:
+# class Balance:
 
-    def __init__(self):
-        self.amount = 0
+#     def __init__(self):
+#         self.amount = 0
 
 
-    def deposit(self, monies):
-        return self.amount + monies
+#     def deposit(self, monies):
+#         return self.amount + monies
     
 
 
@@ -55,3 +62,5 @@ account.compound_interest()
 print(account.balance)  # this will print 1010.00
 
 """
+
+dir(int)
