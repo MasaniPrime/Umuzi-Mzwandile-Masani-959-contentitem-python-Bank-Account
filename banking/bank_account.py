@@ -2,18 +2,31 @@ from decimal import Decimal
 
 
 class BankAccount:
+
     def __init__(self, interest_rate, balance=Decimal("0.00")):
+        if not isinstance(interest_rate, (float, int, Decimal)):
+            raise TypeError("Amount must be an number")
+
+        self.validate_values(balance, "interest")
         self.balance = balance
         self.interest_rate = Decimal(interest_rate) / Decimal("100")
 
+    def validate_values(self, amount, transaction_type):
+        if amount < Decimal("0.00"):
+            values = {
+                "interest": "Interest rate",
+                "deposit": "Deposit amount",
+                "withdrawal": "Withdrawal amount",
+            }
+            raise ValueError(f"{values[transaction_type]} must be positive.")
+
     def deposit(self, amount):
-        if amount <= 0:
-            raise ValueError("Deposit amount must be positive.")
+        self.validate_values(amount, "deposit")
         self.balance += Decimal(amount)
 
     def withdraw(self, amount):
-        if amount <= 0:
-            raise ValueError("Withdrawal amount must be positive.")
+        self.validate_values(amount, "withdrawal")
+
         if amount > self.balance:
             raise ValueError(
                 "Insufficient funds. Cannot withdraw more than the balance."
