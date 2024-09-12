@@ -7,19 +7,14 @@ class BankAccount:
 
         self.validate_value(interest_rate, "interest rate")
         self.validate_value(balance, "balance")
-        self.balance = Decimal(balance)
+        self.balance = round(Decimal(balance), 2)
         self.interest_rate = Decimal(interest_rate) / Decimal("100")
 
     def validate_value(self, amount, transaction_type):
         if not isinstance(amount, (float, int, Decimal)):
             raise TypeError(f"{transaction_type} must be a number")
 
-        if amount <= Decimal("0.00") and transaction_type in (
-            "deposit amount",
-            "withdrawal amount",
-        ):
-            raise ValueError(f"{transaction_type} must not be negative")
-        elif amount < Decimal("0.00"):
+        if amount < Decimal("0.00"):
             raise ValueError(f"{transaction_type} must not be negative")
 
     def deposit(self, amount):
@@ -39,6 +34,6 @@ class BankAccount:
         monthly_rate = self.interest_rate / Decimal("12")
         interest = self.balance * monthly_rate
         self.balance += interest
-        self.balance = (self.balance).quantize(
-            Decimal("0.01"), rounding="ROUND_HALF_UP"
+        self.balance = round(
+            (self.balance).quantize(Decimal("0.01"), rounding="ROUND_HALF_UP"), 2
         )
