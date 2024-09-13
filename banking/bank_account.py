@@ -34,6 +34,6 @@ class BankAccount:
         monthly_rate = self.interest_rate / Decimal("12")
         interest = self.balance * monthly_rate
         self.balance += interest
-        self.balance = round(
-            (self.balance).quantize(Decimal("0.01"), rounding="ROUND_HALF_UP"), 2
+        self.balance = (self.balance).quantize(
+            Decimal("0.01"), rounding="ROUND_HALF_UP"
         )
