@@ -3,11 +3,11 @@ from decimal import Decimal
 
 class BankAccount:
 
-    def __init__(self, interest_rate, balance=Decimal("0.00")):
+    def __init__(self, interest_rate, balance=0):
 
         self.validate_value(interest_rate, "interest rate")
         self.validate_value(balance, "balance")
-        self.balance = round(Decimal(balance), 2)
+        self.balance = Decimal(balance).quantize(Decimal("0.01"))
         self.interest_rate = Decimal(interest_rate) / Decimal("100")
 
     def validate_value(self, amount, transaction_type):
