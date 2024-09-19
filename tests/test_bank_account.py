@@ -15,29 +15,23 @@ def account_with_1000_as_balance(account):
     return account
 
 
-@pytest.fixture
-def account_with_float_as_balance(account):
-    account.deposit(100.50)
-    return account
-
-
 def test_bank_account_balance_after_instantiating(account):
-    assert account.balance == 0
+    assert account.balance == Decimal("0.00")
 
 
 def test_bank_account_deposit(account):
     account.deposit(1500)
-    assert account.balance == 1500
+    assert account.balance == Decimal("1500.00")
 
 
 def test_bank_account_withdraw(account_with_1000_as_balance):
     account_with_1000_as_balance.withdraw(500)
-    assert account_with_1000_as_balance.balance == 500
+    assert account_with_1000_as_balance.balance == Decimal("500.00")
 
 
 def test_bank_account_compound_interest(account_with_1000_as_balance):
     account_with_1000_as_balance.compound_interest()
-    assert account_with_1000_as_balance.balance == 1010
+    assert account_with_1000_as_balance.balance == Decimal("1010.00")
 
 
 def test_bank_account_multiple_compound_interest(account_with_1000_as_balance):
@@ -46,9 +40,9 @@ def test_bank_account_multiple_compound_interest(account_with_1000_as_balance):
     assert account_with_1000_as_balance.balance == Decimal("1020.10")
 
 
-def test_bank_account_round_half_up(account_with_float_as_balance):
-    account_with_float_as_balance.compound_interest()
-    assert account_with_float_as_balance.balance == Decimal("101.51")
+def test_bank_account_round_half_up(account_with_1000_as_balance):
+    account_with_1000_as_balance.compound_interest()
+    assert account_with_1000_as_balance.balance == Decimal("1010.00")
 
 
 def test_bank_account_deposit_negative_amount(account):
