@@ -19,7 +19,7 @@ class BankAccount:
 
     def deposit(self, amount):
         self.validate_value(amount, "deposit amount")
-        self.balance += Decimal(amount)
+        self.balance = (self.balance + Decimal(amount)).quantize(Decimal("0.01"))
 
     def withdraw(self, amount):
         self.validate_value(amount, "withdrawal amount")
@@ -28,7 +28,7 @@ class BankAccount:
             raise ValueError(
                 "Insufficient funds. Cannot withdraw more than the balance."
             )
-        self.balance -= Decimal(amount)
+        self.balance = (self.balance - Decimal(amount)).quantize(Decimal("0.01"))
 
     def compound_interest(self):
         monthly_rate = self.interest_rate / Decimal("12")
