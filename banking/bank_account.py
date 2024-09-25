@@ -1,5 +1,7 @@
 from decimal import Decimal
 
+DECIMAL_PRECISION = Decimal("0.01")
+
 
 class BankAccount:
 
@@ -7,7 +9,7 @@ class BankAccount:
 
         self.validate_value(interest_rate, "interest rate")
         self.validate_value(balance, "balance")
-        self.balance = Decimal(balance).quantize(Decimal("0.01"))
+        self.balance = Decimal(balance).quantize(DECIMAL_PRECISION)
         self.interest_rate = Decimal(interest_rate) / Decimal("100")
 
     def validate_value(self, amount, transaction_type):
@@ -19,7 +21,7 @@ class BankAccount:
 
     def deposit(self, amount):
         self.validate_value(amount, "deposit amount")
-        self.balance += Decimal(amount)
+        self.balance = (self.balance + Decimal(amount)).quantize(DECIMAL_PRECISION)
 
     def withdraw(self, amount):
         self.validate_value(amount, "withdrawal amount")
@@ -28,10 +30,12 @@ class BankAccount:
             raise ValueError(
                 "Insufficient funds. Cannot withdraw more than the balance."
             )
-        self.balance -= Decimal(amount)
+        self.balance = (self.balance - Decimal(amount)).quantize(DECIMAL_PRECISION)
 
     def compound_interest(self):
         monthly_rate = self.interest_rate / Decimal("12")
         interest = self.balance * monthly_rate
         self.balance += interest
-        self.balance = self.balance.quantize(Decimal("0.01"), rounding="ROUND_HALF_UP")
+        self.balance = self.balance.quantize(
+            DECIMAL_PRECISION, rounding="ROUND_HALF_UP"
+        )
